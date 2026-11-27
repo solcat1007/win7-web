@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b5b"/><stop offset="1" stop-color="#d63c2f"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#3fa83c"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb8f5"/><stop offset="1" stop-color="#1f7fd0"/></linearGradient>
+    <linearGradient id="y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd45f"/><stop offset="1" stop-color="#e8a928"/></linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#0d3b73"/>
+  <g filter="url(#s)" transform="translate(7 8) skewY(-6)">
+    <path fill="url(#r)" d="M2 4 L22 1 L22 20 L2 20 Z"/>
+    <path fill="url(#g)" d="M24 0 L48 -3 L48 20 L24 20 Z"/>
+    <path fill="url(#b)" d="M2 22 L22 22 L22 41 L2 38 Z"/>
+    <path fill="url(#y)" d="M24 22 L48 22 L48 44 L24 40 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "Windows 7 网页仿真桌面",
+  "short_name": "Win7 Web",
+  "description": "纯静态、零依赖、可直接交互的 Windows 7 桌面仿真项目",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a2a5e",
+  "theme_color": "#1a5fb4",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

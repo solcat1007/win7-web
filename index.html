@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a5fb4">
+<meta name="description" content="Windows 7 网页仿真桌面 —— 纯静态、零依赖、可直接交互使用的 Win7 桌面模拟。">
+<title>Windows 7 网页仿真桌面</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- ===== 壁纸层 ===== -->
+<div id="wallpaper" class="wallpaper">
+  <div class="wallpaper-glow"></div>
+  <svg class="wallpaper-logo" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="wlg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#bfe0ff" stop-opacity=".65"/>
+      </linearGradient>
+      <filter id="wlb"><feGaussianBlur stdDeviation="1.2"/></filter>
+    </defs>
+    <g fill="url(#wlg)" filter="url(#wlb)">
+      <path d="M14 22 L45 18 L45 47 L14 47 Z"/>
+      <path d="M48 17 L84 12 L84 47 L48 47 Z"/>
+      <path d="M14 50 L45 50 L45 79 L14 75 Z"/>
+      <path d="M48 50 L84 50 L84 88 L48 82 Z"/>
+    </g>
+  </svg>
+  <div class="wallpaper-rays"></div>
+</div>
+
+<!-- ===== 桌面图标层 ===== -->
+<div id="desktop" class="desktop" aria-label="桌面"></div>
+
+<!-- ===== 窗口层 ===== -->
+<div id="windows" class="windows-layer"></div>
+
+<!-- ===== 任务栏 ===== -->
+<div id="taskbar" class="taskbar">
+  <button id="start-button" class="start-button" title="开始" aria-label="开始">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <defs><linearGradient id="win7g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff5f57"/><stop offset=".5" stop-color="#4caf50"/><stop offset="1" stop-color="#2196f3"/>
+      </linearGradient></defs>
+      <path fill="url(#win7g)" d="M2 6 L14 4 L14 15 L2 15 Z"/>
+      <path fill="url(#win7g)" d="M16 3 L30 1 L30 15 L16 15 Z"/>
+      <path fill="url(#win7g)" d="M2 17 L14 17 L14 28 L2 26 Z"/>
+      <path fill="url(#win7g)" d="M16 17 L30 17 L30 31 L16 29 Z"/>
+    </svg>
+  </button>
+  <div class="taskbar-sep"></div>
+  <div id="quick-launch" class="quick-launch"></div>
+  <div id="taskbar-apps" class="taskbar-apps" aria-label="已打开窗口"></div>
+  <div id="tray" class="tray">
+    <button class="tray-icon" id="tray-volume" title="音量" aria-label="音量">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    </button>
+    <button class="tray-icon" id="tray-network" title="网络" aria-label="网络">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3C7 3 3 6.5 2 11h20c-1-4.5-5-8-10-8zm-5 9 2 2-2 2-3-2 3-2zm10 0 3 2-3 2-2-2 2-2zM12 8l4 5-4 5-4-5 4-5z"/></svg>
+    </button>
+    <button class="tray-clock" id="tray-clock" title="日期和时间">
+      <span id="clock-time">00:00</span><span id="clock-date">2026/1/1</span>
+    </button>
+    <button class="show-desktop" id="show-desktop" title="显示桌面" aria-label="显示桌面"></button>
+  </div>
+</div>
+
+<!-- ===== 开始菜单 ===== -->
+<div id="start-menu" class="start-menu hidden" role="menu" aria-label="开始菜单">
+  <div class="sm-left">
+    <div class="sm-user">
+      <div class="sm-avatar">
+        <svg viewBox="0 0 32 32" width="42" height="42"><circle cx="16" cy="12" r="7" fill="#d9e8f6"/><path fill="#d9e8f6" d="M4 30c0-7 5-11 12-11s12 4 12 11z"/></svg>
+      </div>
+      <span class="sm-user-name">Administrator</span>
+    </div>
+    <div id="sm-pinned" class="sm-pinned"></div>
+    <div class="sm-hr"></div>
+    <div class="sm-search-wrap">
+      <input id="sm-search" type="text" placeholder="搜索程序和文件" autocomplete="off" aria-label="搜索程序和文件">
+      <span class="sm-search-icon">🔍</span>
+    </div>
+    <div id="sm-search-results" class="sm-search-results hidden"></div>
+    <div class="sm-actions">
+      <button class="sm-action" data-action="all-programs"><span class="sm-action-ico">▦</span>所有程序 <span class="sm-arrow">▶</span></button>
+      <button class="sm-action" data-action="run"><span class="sm-action-ico">▶</span>运行... <span class="sm-arrow">▶</span></button>
+    </div>
+  </div>
+  <div class="sm-right">
+    <div id="sm-quick" class="sm-quick"></div>
+    <button class="sm-right-row" data-app="explorer"><span class="sm-ri">📁</span>文档</button>
+    <button class="sm-right-row" data-app="paint"><span class="sm-ri">🎨</span>图片</button>
+    <button class="sm-right-row" data-app="browser"><span class="sm-ri">🌐</span>Internet</button>
+    <button class="sm-right-row" data-app="control"><span class="sm-ri">⚙</span>控制面板</button>
+    <button class="sm-right-row" data-action="help"><span class="sm-ri">❓</span>帮助和支持</button>
+    <div class="sm-power-wrap">
+      <button class="sm-power" id="sm-power" aria-expanded="false"><span class="sm-power-ico">⏻</span> 关机 <span class="sm-arrow">▲</span></button>
+      <div id="sm-power-menu" class="sm-power-menu hidden">
+        <button data-power="switch">切换用户</button>
+        <button data-power="logout">注销</button>
+        <button data-power="lock">锁定</button>
+        <button data-power="restart">重新启动</button>
+        <button data-power="shutdown">关机</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 运行对话框 ===== -->
+<div id="run-dialog" class="modal hidden" role="dialog" aria-label="运行">
+  <div class="modal-box">
+    <div class="modal-title"><span>运行</span><button class="modal-close" data-close="run-dialog" aria-label="关闭">✕</button></div>
+    <div class="modal-body">
+      <div class="run-row"><label for="run-input">打开：</label><input id="run-input" type="text" autocomplete="off" placeholder="输入程序、文件夹或文档名称"></div>
+      <p class="run-hint">例如：solcat、notepad、calc、minesweeper、explorer</p>
+    </div>
+    <div class="modal-buttons">
+      <button id="run-ok" class="btn-primary">确定</button>
+      <button id="run-cancel">取消</button>
+      <button id="run-browse">浏览...</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== "所有程序" 面板 ===== -->
+<div id="all-programs" class="all-programs hidden">
+  <div class="ap-title">所有程序 <button class="ap-close" data-close="all-programs" aria-label="关闭">✕</button></div>
+  <div class="ap-list" id="ap-list"></div>
+</div>
+
+<!-- ===== 关机/登录遮罩 ===== -->
+<div id="shutdown-screen" class="shutdown-screen hidden">
+  <div class="shutdown-inner">
+    <div class="shutdown-logo">
+      <svg viewBox="0 0 100 100" width="90" height="90"><g fill="#fff"><path d="M14 22 L45 18 L45 47 L14 47 Z"/><path d="M48 17 L84 12 L84 47 L48 47 Z"/><path d="M14 50 L45 50 L45 79 L14 75 Z"/><path d="M48 50 L84 50 L84 88 L48 82 Z"/></g></svg>
+    </div>
+    <div class="shutdown-text" id="shutdown-text">正在关机...</div>
+    <button id="shutdown-boot" class="shutdown-boot hidden">重新启动系统</button>
+  </div>
+</div>
+
+<!-- ===== 蓝屏 ===== -->
+<div id="bsod" class="bsod hidden">
+  <div class="bsod-inner">
+    <div class="bsod-code">0x000000ED</div>
+    <div class="bsod-title">UNMOUNTABLE_BOOT_VOLUME</div>
+    <div class="bsod-msg">如果这是您第一次看到此停止消息，请重新启动计算机。如果再次出现此屏幕，请按照以下步骤操作：...</div>
+    <div class="bsod-tech">技术信息：<br>*** STOP: 0x000000ED (0x8A3C25F8, 0xC0000032, 0x00000000, 0x00000000)</div>
+    <button id="bsod-recover" class="bsod-recover">点击此处恢复系统</button>
+    <div class="bsod-hint">（彩蛋：Ctrl+Alt+Delete ×3 或 输入 konami 触发）</div>
+  </div>
+</div>
+
+<!-- ===== 通知 toast ===== -->
+<div id="toast-area" class="toast-area"></div>
+
+<!-- ===== 脚本（按依赖顺序加载） ===== -->
+<script src="js/core.js"></script>
+<script src="js/apps-productivity.js"></script>
+<script src="js/apps-system.js"></script>
+<script src="js/apps-games.js"></script>
+<script src="js/eggs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
