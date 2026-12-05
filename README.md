@@ -59,6 +59,9 @@ win7-web/
 ├── manifest.webmanifest      # PWA 配置
 ├── icon.svg                  # 应用图标
 ├── README.md                 # 本文档
+├── PROJECT_DNA.md           # 项目独特基因与保护边界
+├── tests/
+│   └── smoke_win7.py        # Playwright 冒烟测试
 ├── css/
 │   └── style.css             # 全部样式（Aero 视觉 + 各应用界面 + 响应式）
 └── js/
@@ -69,6 +72,24 @@ win7-web/
     ├── eggs.js               # SOLCAT 彩蛋引擎、专家系统、蓝屏
     └── main.js               # 启动入口
 ```
+
+## 项目 DNA
+
+自主开发前请先阅读 [PROJECT_DNA.md](PROJECT_DNA.md)：记录本项目的复古桌面定位、窗口交互、彩蛋体系与视觉保护边界，避免把 Win7 仿真桌面改成通用现代模板。
+
+## 测试
+
+零构建静态项目，提供最小 Playwright 运行时冒烟测试：
+
+```bash
+python3 tests/smoke_win7.py
+```
+
+覆盖：页面加载、开始菜单打开记事本、桌面图标标签按词边界换行、零 `pageerror`。需已安装 `playwright` 与 Chromium（`pip3 install playwright && playwright install chromium`）。
+
+## 更新记录
+
+- **2026-12-05（v1.0.1）**：修复桌面图标英文标签从单词中间折断（`Internet Explo / rer`）的问题，`.desk-icon .lbl` 改为按词边界换行；新增 `PROJECT_DNA.md` 与 `tests/smoke_win7.py` 运行时冒烟测试。功能与视觉无其他改动。
 
 ## 兼容性
 
