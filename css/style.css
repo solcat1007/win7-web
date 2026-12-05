@@ -58,7 +58,7 @@ body.theme-light .wallpaper{filter:brightness(1.12)}
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
 .desk-icon .ico svg{width:48px;height:48px}
 .desk-icon .lbl{color:#fff;font-size:12px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9);
-  padding:1px 3px;border-radius:2px;max-width:86px;word-break:break-all;pointer-events:none}
+  padding:1px 3px;border-radius:2px;max-width:86px;word-break:normal;overflow-wrap:break-word;pointer-events:none}
 .desk-icon.selected .lbl{background:rgba(20,80,160,.7)}
 
 /* ===== 窗口层 ===== */
