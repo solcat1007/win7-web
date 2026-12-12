@@ -1,5 +1,10 @@
 # Windows 7 网页仿真桌面
 
+[![Smoke Test](https://github.com/solcat1007/win7-web/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/win7-web/actions/workflows/ci.yml)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-success)
+![PWA](https://img.shields.io/badge/PWA-ready-5A0FC8)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 一个用纯 HTML / CSS / JavaScript 实现的 **Windows 7 桌面仿真环境**。零依赖、零构建，可直接双击 `index.html` 打开，也可以部署到 GitHub Pages 或任意静态托管服务。
 
 ## 这是什么
